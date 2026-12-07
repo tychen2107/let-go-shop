@@ -1,5 +1,5 @@
-const CACHE = 'sudeshop-v1.0.6';
-const ASSETS = ['./', './index.html', './style-v1.0.6.css', './app-v1.0.6.js', './manifest.webmanifest',
+const CACHE = 'sudeshop-v1.0.7';
+const ASSETS = ['./', './index.html', './style-v1.0.7.css', './app-v1.0.7.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil((async () => {
