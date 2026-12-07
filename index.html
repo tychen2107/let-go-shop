@@ -7,8 +7,8 @@
 <title>捨得商店</title>
 <link rel="manifest" href="./manifest-v110.webmanifest">
 <link rel="icon" href="./icon-v110-192.png">
-<link rel="stylesheet" href="./style-v1.0.9.css">
-<script src="./app-v1.0.9.js" defer></script>
+<link rel="stylesheet" href="./style-v1.1.1.css">
+<script src="./app-v1.1.1.js" defer></script>
 </head>
 <body>
 <main>
@@ -25,7 +25,7 @@
 <div class="actions" id="actions"><button class="primary" id="stamp">蓋一個章</button><button id="batch">一次蓋多格</button></div>
 <button class="primary next" id="next" hidden>開下一輪</button>
 <div class="feedback"><span id="status" role="status"></span><button type="button" class="quiet" id="undo" hidden>復原</button></div>
-<div class="grid" id="grid" aria-hidden="true"></div>
+<div class="grid" id="grid" aria-label="蓋章清單"></div>
 <button class="pending" id="pending">待送走 <span id="pending-count"></span><span aria-hidden="true">›</span></button>
 <footer><button type="button" class="quiet" id="round-settings"></button><span id="total"></span><button class="quiet" id="history">歷史清單</button><button class="quiet" id="backup">備份與還原</button></footer>
 </main>
@@ -48,5 +48,8 @@
 <label>選擇備份檔<input type="file" accept=".json,application/json"></label><p role="status"></p>
 </template>
 <template id="goal-template"><form><label>這輪想整理幾樣？<select name="goal"><option value="10">10 格</option><option value="20">20 格</option><option value="30">30 格</option><option value="40">40 格</option><option value="50">50 格</option><option value="60">60 格</option><option value="70">70 格</option><option value="80">80 格</option><option value="90">90 格</option><option value="100">100 格</option></select></label><button class="primary">確認目標</button></form></template>
+<template id="note-template">
+<form><p data-batch-note hidden></p><label>備註<textarea name="note" rows="3" maxlength="200" placeholder="例如 送走一件毛衣"></textarea></label><button class="primary">儲存備註</button></form>
+</template>
 </body>
 </html>
