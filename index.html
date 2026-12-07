@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf3e8">
+<title>捨得商店</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<main>
+<header><h1>捨得商店</h1><p>生活簡一點快樂多一點</p></header>
+<div class="scene" aria-hidden="true">
+  <div class="cabinet" id="cabinet"></div>
+  <img id="bird" src="./assets/bird.webp" alt="">
+</div>
+<div class="progress-label"><strong id="round"></strong><span id="count"></span></div>
+<progress id="progress" max="100" value="0" aria-label="本輪進度"></progress>
+<div class="actions" id="actions"><button class="primary" id="stamp">蓋一個章</button><button id="batch">一次蓋多格</button></div>
+<button class="primary next" id="next" hidden>開下一張百格清單</button>
+<div class="feedback"><span id="status" role="status"></span><button type="button" class="quiet" id="undo" hidden>復原</button></div>
+<div class="grid" id="grid" aria-hidden="true"></div>
+<button class="pending" id="pending">待送走 <span id="pending-count"></span><span aria-hidden="true">›</span></button>
+<footer><span id="total"></span><button class="quiet" id="history">歷史清單</button><button class="quiet" id="backup">備份與還原</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><button class="quiet" id="close" aria-label="關閉">✕</button></div>
+  <div id="dialog-body"></div>
+</dialog>
+<template id="batch-template">
+<form><label>這次送走幾樣？<input name="quantity" type="number" min="1" required inputmode="numeric"></label>
+<label>備註（選填）<input name="note" maxlength="200" placeholder="例如 三件上衣、兩本書"></label>
+<p data-remaining></p><button class="primary">確認蓋章</button></form>
+</template>
+<template id="pending-template">
+<form><label>想送走的物品<input name="item" maxlength="120" required placeholder="例如 咖啡機"></label><button class="primary">加入待送走</button></form>
+<ul class="items"></ul>
+</template>
+<template id="backup-template">
+<p>備份會包含百格清單、備註及待送走物品。還原會用所選備份取代這台裝置的紀錄。</p>
+<button class="primary" data-export>下載備份</button>
+<label>選擇備份檔<input type="file" accept=".json,application/json"></label><p role="status"></p>
+</template>
+</body>
+</html>
