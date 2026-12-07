@@ -1,7 +1,7 @@
-const CACHE = 'sudeshop-v1';
-const ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest',
-  './assets/shelf.webp', './assets/empty.webp', './assets/bird.webp', './assets/icon-192.png', './assets/icon-512.png'];
-self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))));
+const CACHE = 'sudeshop-v1.0.3';
+const ASSETS = ['./', './index.html', './style-v1.0.3.css', './app-v1.0.3.js', './manifest.webmanifest',
+  './icon-192.png', './icon-512.png'];
+self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil((async () => {
   for (const name of await caches.keys()) {
     if (name.startsWith('sudeshop-') && name !== CACHE) await caches.delete(name);
